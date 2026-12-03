@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andes Market</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; text-align: center; padding: 50px; }
+        h1 { color: #2c3e50; }
+        .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        button { background-color: #e74c3c; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #c0392b; }
+        #resultado { margin-top: 20px; font-weight: bold; color: #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Andes Market</h1>
+        <p>Bienvenido a la tienda en línea número 1 del Perú.</p>
+        <button onclick="obtenerProductos()">Ver Productos</button>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function obtenerProductos() {
+            const resDiv = document.getElementById('resultado');
+            resDiv.innerHTML = "Cargando...";
+            // Llamamos a la API
+            fetch('/api/products')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al conectar con la API');
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.length === 0) {
+                        resDiv.innerHTML = "La base de datos está vacía.";
+                    } else {
+                        resDiv.innerHTML = "Productos: " + JSON.stringify(data);
+                    }
+                })
+                .catch(error => {
+                    resDiv.innerHTML = "Error: " + error.message + " (Asegúrate de que la BD esté lista y el enrutamiento configurado)";
+                    resDiv.style.color = "#e74c3c";
+                });
+        }
+    </script>
+</body>
+</html>
